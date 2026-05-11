@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Research Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header>
+    <div class="header-left">
+        <div class="logo">AI</div>
+        <div>
+            <h1>AI Research Assistant</h1>
+            <p>Умный исследовательский ассистент на основе ReAct-агента</p>
+        </div>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+        {% if demo %}
+        <span class="demo-badge">Демо-режим</span>
+        {% endif %}
+        <button class="btn-clear" id="btn-clear">Очистить историю</button>
+    </div>
+</header>
+
+<div class="main">
+    <!-- Left panel: chat history -->
+    <div class="panel">
+        <div class="panel-header">
+            <div class="dot"></div>
+            История диалога
+        </div>
+        <div class="panel-body" id="chat-panel">
+            <div class="empty-state" id="chat-empty">
+                <div class="icon">💬</div>
+                <div>Задайте вопрос ассистенту</div>
+                <div style="font-size:12px;opacity:.7;">Примеры: «Что такое квантовые компьютеры?» или «Посчитай 15% от 3700»</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right panel: agent thinking -->
+    <div class="panel">
+        <div class="panel-header">
+            <div class="dot" style="background:#f59e0b;"></div>
+            Процесс рассуждений агента
+        </div>
+        <div class="panel-body" id="think-panel">
+            <div class="empty-state" id="think-empty">
+                <div class="icon">🧠</div>
+                <div>Здесь появятся шаги рассуждения</div>
+                <div style="font-size:12px;opacity:.7;">Мысли, вызовы инструментов и результаты в реальном времени</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <form class="input-form" id="chat-form">
+        <div class="input-wrap">
+            <textarea
+                id="query-input"
+                placeholder="Введите вопрос... (Enter — отправить, Shift+Enter — перенос строки)"
+                rows="1"
+                autofocus
+            ></textarea>
+        </div>
+        <button type="submit" class="btn-send" id="btn-send">Отправить</button>
+    </form>
+</footer>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

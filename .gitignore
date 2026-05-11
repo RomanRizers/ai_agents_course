@@ -1,0 +1,10 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+dist/
+*.egg-info/
+notes.db
+n8n/take_screenshots.py
+take_screenshots.py
